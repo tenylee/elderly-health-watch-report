@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>老年人健康手表市场调研报告</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif; background: #f0f4f8; color: #1a1a2e; }
+
+  .cover {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white; text-align: center; padding: 80px 40px;
+  }
+  .cover h1 { font-size: 42px; margin-bottom: 16px; letter-spacing: 2px; }
+  .cover p { font-size: 18px; opacity: 0.85; line-height: 1.8; }
+  .cover .date { margin-top: 24px; font-size: 14px; opacity: 0.6; }
+
+  .container { max-width: 1200px; margin: 0 auto; padding: 40px 24px; }
+
+  .section { margin-bottom: 48px; }
+  .section-title {
+    font-size: 26px; font-weight: 700; margin-bottom: 24px;
+    padding-left: 16px; border-left: 4px solid #667eea; color: #2d3748;
+  }
+
+  /* 趋势卡片 */
+  .trend-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .trend-card {
+    background: white; border-radius: 16px; padding: 28px; text-align: center;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.06); transition: transform 0.2s;
+  }
+  .trend-card:hover { transform: translateY(-4px); }
+  .trend-icon { font-size: 48px; margin-bottom: 12px; }
+  .trend-card h3 { font-size: 17px; color: #667eea; margin-bottom: 8px; }
+  .trend-card p { font-size: 14px; color: #718096; line-height: 1.6; }
+
+  /* 排名表格 */
+  .rank-table { width: 100%; border-collapse: separate; border-spacing: 0; background: white; border-radius: 16px; overflow: hidden; box-shadow: 0 4px 20px rgba(0,0,0,0.06); }
+  .rank-table thead { background: linear-gradient(135deg, #667eea, #764ba2); }
+  .rank-table th { color: white; padding: 16px 12px; font-size: 14px; font-weight: 600; text-align: center; }
+  .rank-table td { padding: 14px 12px; text-align: center; font-size: 14px; border-bottom: 1px solid #f0f0f0; }
+  .rank-table tbody tr:hover { background: #f7f8ff; }
+  .rank-badge {
+    display: inline-block; width: 28px; height: 28px; line-height: 28px; border-radius: 50%;
+    font-weight: 700; font-size: 13px; color: white;
+  }
+  .rank-1 { background: linear-gradient(135deg, #f5af19, #f12711); }
+  .rank-2 { background: linear-gradient(135deg, #bdc3c7, #95a5a6); }
+  .rank-3 { background: linear-gradient(135deg, #e67e22, #d35400); }
+  .rank-n { background: #a0aec0; }
+  .brand-name { font-weight: 600; }
+  .price-tag { color: #e53e3e; font-weight: 600; }
+
+  /* 产品卡片 */
+  .brand-section { margin-bottom: 36px; }
+  .brand-header {
+    display: flex; align-items: center; gap: 12px; margin-bottom: 16px;
+    padding: 14px 20px; border-radius: 12px; color: white;
+  }
+  .brand-header.huawei { background: linear-gradient(135deg, #e53e3e, #c53030); }
+  .brand-header.dido { background: linear-gradient(135deg, #ed8936, #dd6b20); }
+  .brand-header.xiaomi { background: linear-gradient(135deg, #ecc94b, #d69e2e); color: #333; }
+  .brand-header.aiqg { background: linear-gradient(135deg, #48bb78, #38a169); }
+  .brand-header.skg { background: linear-gradient(135deg, #4299e1, #3182ce); }
+  .brand-header.apple { background: linear-gradient(135deg, #a0aec0, #718096); }
+  .brand-header h3 { font-size: 20px; }
+  .brand-header .stars { font-size: 16px; margin-left: 8px; }
+
+  .product-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 16px; }
+  .product-card {
+    background: white; border-radius: 14px; padding: 24px;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.05);
+  }
+  .product-card .model { font-size: 18px; font-weight: 700; margin-bottom: 4px; }
+  .product-card .price { font-size: 24px; font-weight: 700; color: #e53e3e; margin-bottom: 12px; }
+  .product-card .price span { font-size: 14px; font-weight: 400; color: #a0aec0; }
+  .feature-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+  .feature-tag {
+    background: #edf2f7; color: #4a5568; padding: 4px 10px; border-radius: 20px;
+    font-size: 12px; font-weight: 500;
+  }
+  .feature-tag.highlight { background: #fef3c7; color: #92400e; }
+  .audience { font-size: 13px; color: #718096; }
+  .audience strong { color: #2d3748; }
+
+  /* 功能对照表 */
+  .feature-table { width: 100%; border-collapse: separate; border-spacing: 0; background: white; border-radius: 16px; overflow: hidden; box-shadow: 0 4px 20px rgba(0,0,0,0.06); }
+  .feature-table thead { background: #2d3748; }
+  .feature-table th { color: white; padding: 14px 10px; font-size: 14px; font-weight: 600; }
+  .feature-table th:first-child { text-align: left; padding-left: 20px; }
+  .feature-table td { padding: 12px 10px; text-align: center; font-size: 14px; border-bottom: 1px solid #f0f0f0; }
+  .feature-table td:first-child { text-align: left; font-weight: 600; padding-left: 20px; }
+  .feature-table tbody tr:hover { background: #f7f8ff; }
+  .check { color: #48bb78; font-size: 18px; }
+  .cross { color: #fc8181; font-size: 18px; }
+  .partial { color: #ecc94b; font-size: 18px; }
+  .star-bar { letter-spacing: 2px; }
+
+  /* 预算推荐 */
+  .budget-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .budget-card {
+    background: white; border-radius: 14px; padding: 28px; text-align: center;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.05); position: relative; overflow: hidden;
+  }
+  .budget-card::before {
+    content: ''; position: absolute; top: 0; left: 0; right: 0; height: 4px;
+    background: linear-gradient(90deg, #667eea, #764ba2);
+  }
+  .budget-range { font-size: 22px; font-weight: 700; color: #667eea; margin-bottom: 8px; }
+  .budget-pick { font-size: 15px; font-weight: 600; color: #2d3748; margin-bottom: 6px; }
+  .budget-reason { font-size: 13px; color: #718096; line-height: 1.5; }
+
+  /* 场景推荐 */
+  .scenario-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+  .scenario-card {
+    background: white; border-radius: 14px; padding: 24px;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.05); display: flex; align-items: flex-start; gap: 16px;
+  }
+  .scenario-icon { font-size: 36px; flex-shrink: 0; }
+  .scenario-card h4 { font-size: 15px; color: #2d3748; margin-bottom: 4px; }
+  .scenario-card .pick { font-size: 16px; font-weight: 700; color: #667eea; }
+  .scenario-card .desc { font-size: 13px; color: #718096; margin-top: 2px; }
+
+  /* 避坑 */
+  .warning-box {
+    background: #fff5f5; border: 1px solid #fed7d7; border-radius: 14px; padding: 24px;
+  }
+  .warning-box h3 { color: #c53030; margin-bottom: 12px; font-size: 18px; }
+  .warning-item { display: flex; align-items: flex-start; gap: 10px; margin-bottom: 10px; }
+  .warning-item .icon { font-size: 20px; flex-shrink: 0; }
+  .warning-item p { font-size: 14px; color: #742a2a; line-height: 1.6; }
+
+  /* 横向柱状图 */
+  .bar-chart { margin-top: 20px; }
+  .bar-row { display: flex; align-items: center; margin-bottom: 10px; }
+  .bar-label { width: 100px; font-size: 14px; font-weight: 600; text-align: right; padding-right: 16px; }
+  .bar-track { flex: 1; background: #e2e8f0; border-radius: 8px; height: 28px; overflow: hidden; position: relative; }
+  .bar-fill { height: 100%; border-radius: 8px; display: flex; align-items: center; justify-content: flex-end; padding-right: 10px; font-size: 12px; color: white; font-weight: 600; }
+  .bar-fill.brand-huawei { background: linear-gradient(90deg, #e53e3e, #fc8181); }
+  .bar-fill.brand-xiaomi { background: linear-gradient(90deg, #ecc94b, #f6e05e); color: #333; }
+  .bar-fill.brand-apple { background: linear-gradient(90deg, #718096, #a0aec0); }
+  .bar-fill.brand-dido { background: linear-gradient(90deg, #ed8936, #fbd38d); }
+  .bar-fill.brand-aiqg { background: linear-gradient(90deg, #48bb78, #9ae6b4); }
+  .bar-fill.brand-skg { background: linear-gradient(90deg, #4299e1, #90cdf4); }
+  .bar-fill.brand-honor { background: linear-gradient(90deg, #38b2ac, #81e6d9); }
+  .bar-fill.brand-oppo { background: linear-gradient(90deg, #9f7aea, #d6bcfa); }
+
+  .footer { text-align: center; padding: 40px; color: #a0aec0; font-size: 13px; }
+
+  /* 销量柱状图 */
+  .sales-chart { background: white; border-radius: 16px; padding: 28px; box-shadow: 0 4px 20px rgba(0,0,0,0.06); margin-bottom: 24px; }
+  .sales-chart h3 { font-size: 18px; margin-bottom: 20px; color: #2d3748; }
+</style>
+</head>
+<body>
+
+<!-- 封面 -->
+<div class="cover">
+  <h1>📊 老年人健康手表市场调研报告</h1>
+  <p>电子手表 · 健康手表 · 智能手表 · AI手表<br>全国排名前20 · 价格 · 功能 · 销量综合分析</p>
+  <div class="date">整理日期：2026年5月24日 &nbsp;|&nbsp; 数据来源：排行榜123网、京东、中关村在线等</div>
+</div>
+
+<div class="container">
+
+  <!-- 市场趋势 -->
+  <div class="section">
+    <div class="section-title">一、市场三大趋势</div>
+    <div class="trend-cards">
+      <div class="trend-card">
+        <div class="trend-icon">🩺</div>
+        <h3>健康监测专业化</h3>
+        <p>从基础的心率/血氧，升级到血压/血糖/血脂/尿酸无创监测</p>
+      </div>
+      <div class="trend-card">
+        <div class="trend-icon">🤖</div>
+        <h3>AI赋能预警</h3>
+        <p>AI风险评估、异常预警推送家属、中医辨证辅助诊断</p>
+      </div>
+      <div class="trend-card">
+        <div class="trend-icon">👴</div>
+        <h3>适老化设计标配</h3>
+        <p>大字体、大音量、一键呼叫、GPS防走失成为必备</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- 品牌影响力 -->
+  <div class="section">
+    <div class="section-title">二、品牌影响力 Top 8</div>
+    <div class="sales-chart">
+      <h3>📈 品牌综合影响力（品牌力 × 销量 × 口碑）</h3>
+      <div class="bar-chart">
+        <div class="bar-row"><div class="bar-label">华为</div><div class="bar-track"><div class="bar-fill brand-huawei" style="width:98%">98</div></div></div>
+        <div class="bar-row"><div class="bar-label">小米</div><div class="bar-track"><div class="bar-fill brand-xiaomi" style="width:88%">88</div></div></div>
+        <div class="bar-row"><div class="bar-label">苹果</div><div class="bar-track"><div class="bar-fill brand-apple" style="width:85%">85</div></div></div>
+        <div class="bar-row"><div class="bar-label">dido</div><div class="bar-track"><div class="bar-fill brand-dido" style="width:76%">76</div></div></div>
+        <div class="bar-row"><div class="bar-label">爱牵挂</div><div class="bar-track"><div class="bar-fill brand-aiqg" style="width:68%">68</div></div></div>
+        <div class="bar-row"><div class="bar-label">SKG</div><div class="bar-track"><div class="bar-fill brand-skg" style="width:62%">62</div></div></div>
+        <div class="bar-row"><div class="bar-label">荣耀</div><div class="bar-track"><div class="bar-fill brand-honor" style="width:58%">58</div></div></div>
+        <div class="bar-row"><div class="bar-label">OPPO</div><div class="bar-track"><div class="bar-fill brand-oppo" style="width:52%">52</div></div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 排名前20 -->
+  <div class="section">
+    <div class="section-title">三、全国排名前20品牌</div>
+    <table class="rank-table">
+      <thead>
+        <tr><th>排名</th><th>品牌</th><th>类型</th><th>价格区间</th><th>代表型号</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><span class="rank-badge rank-1">1</span></td><td class="brand-name">华为 HUAWEI</td><td>头部科技品牌</td><td class="price-tag">¥1,000-3,999</td><td>WATCH 5 / D2 / Ultimate 2</td></tr>
+        <tr><td><span class="rank-badge rank-2">2</span></td><td class="brand-name">小米/MI</td><td>头部科技品牌</td><td class="price-tag">¥499-1,299</td><td>小米Watch 5 / S4</td></tr>
+        <tr><td><span class="rank-badge rank-3">3</span></td><td class="brand-name">苹果 Apple</td><td>头部科技品牌</td><td class="price-tag">¥2,999-6,499</td><td>Apple Watch S11 / Ultra 3</td></tr>
+        <tr><td><span class="rank-badge rank-n">4</span></td><td class="brand-name">dido</td><td>专业健康手表</td><td class="price-tag">¥699-1,599</td><td>G28S Pro / E23 / SH11</td></tr>
+        <tr><td><span class="rank-badge rank-n">5</span></td><td class="brand-name">爱牵挂</td><td>老人手表专营</td><td class="price-tag">¥399-1,299</td><td>X5 / X1</td></tr>
+        <tr><td><span class="rank-badge rank-n">6</span></td><td class="brand-name">SKG</td><td>健康科技品牌</td><td class="price-tag">¥999-1,999</td><td>小警卫预警手表</td></tr>
+        <tr><td><span class="rank-badge rank-n">7</span></td><td class="brand-name">荣耀 Honor</td><td>科技品牌</td><td class="price-tag">¥699-1,999</td><td>荣耀手表系列</td></tr>
+        <tr><td><span class="rank-badge rank-n">8</span></td><td class="brand-name">OPPO</td><td>科技品牌</td><td class="price-tag">¥999-1,999</td><td>OPPO Watch X</td></tr>
+        <tr><td><span class="rank-badge rank-n">9</span></td><td class="brand-name">三星 Samsung</td><td>国际科技品牌</td><td class="price-tag">¥1,299-2,999</td><td>Galaxy Watch 系列</td></tr>
+        <tr><td><span class="rank-badge rank-n">10</span></td><td class="brand-name">喵医生</td><td>医疗健康品牌</td><td class="price-tag">¥599-1,299</td><td>喵医生健康监测手表</td></tr>
+        <tr><td><span class="rank-badge rank-n">11</span></td><td class="brand-name">珍匠</td><td>健康手表品牌</td><td class="price-tag">¥499-1,199</td><td>珍匠老人健康手表</td></tr>
+        <tr><td><span class="rank-badge rank-n">12</span></td><td class="brand-name">小天才</td><td>儿童/老人手表</td><td class="price-tag">¥399-999</td><td>小天才电话手表</td></tr>
+        <tr><td><span class="rank-badge rank-n">13</span></td><td class="brand-name">360</td><td>互联网品牌</td><td class="price-tag">¥299-799</td><td>360老人手表</td></tr>
+        <tr><td><span class="rank-badge rank-n">14</span></td><td class="brand-name">红米 Redmi</td><td>性价比品牌</td><td class="price-tag">¥299-699</td><td>Redmi Watch 系列</td></tr>
+        <tr><td><span class="rank-badge rank-n">15</span></td><td class="brand-name">佳明 Garmin</td><td>国际运动品牌</td><td class="price-tag">¥1,299-4,999</td><td>Venu / Vivoactive</td></tr>
+        <tr><td><span class="rank-badge rank-n">16</span></td><td class="brand-name">Amazfit 跃我</td><td>华米科技</td><td class="price-tag">¥499-1,999</td><td>GTR / GTS / Balance</td></tr>
+        <tr><td><span class="rank-badge rank-n">17</span></td><td class="brand-name">步步高</td><td>电子品牌</td><td class="price-tag">¥299-699</td><td>老人电子表</td></tr>
+        <tr><td><span class="rank-badge rank-n">18</span></td><td class="brand-name">信佳 Xinjia</td><td>电子表品牌</td><td class="price-tag">¥199-499</td><td>信佳老人电子表</td></tr>
+        <tr><td><span class="rank-badge rank-n">19</span></td><td class="brand-name">时刻美</td><td>电子表品牌</td><td class="price-tag">¥99-299</td><td>老人电子手表</td></tr>
+        <tr><td><span class="rank-badge rank-n">20</span></td><td class="brand-name">平价</td><td>配饰电商品牌</td><td class="price-tag">¥99-399</td><td>多功能电子手表</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- 重点产品 -->
+  <div class="section">
+    <div class="section-title">四、重点产品详解</div>
+
+    <!-- 华为 -->
+    <div class="brand-section">
+      <div class="brand-header huawei"><h3>🔴 华为 HUAWEI</h3><span class="stars">★★★★★</span></div>
+      <div class="product-grid">
+        <div class="product-card">
+          <div class="model">WATCH D2</div>
+          <div class="price">¥2,688 - 2,988</div>
+          <div class="feature-tags">
+            <span class="feature-tag highlight">🩸 气泵加压血压</span>
+            <span class="feature-tag">❤️ ECG心电图</span>
+            <span class="feature-tag">🫁 血氧</span>
+            <span class="feature-tag">💓 心率</span>
+            <span class="feature-tag highlight">⚠️ 跌倒检测</span>
+            <span class="feature-tag">🔗 鸿蒙互联</span>
+          </div>
+          <div class="audience">👉 <strong>高血压 / 心血管疾病老人首选</strong></div>
+        </div>
+        <div class="product-card">
+          <div class="model">WATCH 5</div>
+          <div class="price">¥1,099 - 1,599</div>
+          <div class="feature-tags">
+            <span class="feature-tag highlight">🤖 鸿蒙AI智能</span>
+            <span class="feature-tag">💓 心率</span>
+            <span class="feature-tag">🫁 血氧</span>
+            <span class="feature-tag">😴 睡眠</span>
+            <span class="feature-tag">📱 大屏清晰</span>
+            <span class="feature-tag">⚠️ 跌倒检测</span>
+          </div>
+          <div class="audience">👉 <strong>注重生态协同的日常健康监测</strong></div>
+        </div>
+        <div class="product-card">
+          <div class="model">WATCH Ultimate 2</div>
+          <div class="price">¥3,599 - 3,999</div>
+          <div class="feature-tags">
+            <span class="feature-tag highlight">🩸 血压</span>
+            <span class="feature-tag">❤️ ECG</span>
+            <span class="feature-tag highlight">📊 血糖风险评估</span>
+            <span class="feature-tag">📱 1.91"大屏</span>
+            <span class="feature-tag">🔋 超长续航</span>
+          </div>
+          <div class="audience">👉 <strong>高端用户，全面健康管理</strong></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- dido -->
+    <div class="brand-section">
+      <div class="brand-header dido"><h3>🟠 dido</h3><span class="stars">★★★★★</span></div>
+      <div class="product-grid">
+        <div class="product-card">
+          <div class="model">G28S Pro</div>
+          <div class="price">¥1,099 - 1,214</div>
+          <div class="feature-tags">
+            <span class="feature-tag highlight">🩸 气泵血压</span>
+            <span class="feature-tag highlight">📊 血糖趋势</span>
+            <span class="feature-tag highlight">💧 尿酸</span>
+            <span class="feature-tag highlight">🫀 血脂风险</span>
+            <span class="feature-tag">❤️ 心电</span>
+            <span class="feature-tag">🫁 血氧</span>
+            <span class="feature-tag">💓 心率</span>
+            <span class="feature-tag">😴 睡眠</span>
+          </div>
+          <div class="audience">👉 <strong>多种慢病管理需求 | 京东月销1000+ 好评率99%</strong></div>
+        </div>
+        <div class="product-card">
+          <div class="model">E23</div>
+          <div class="price">¥999 - 1,159</div>
+          <div class="feature-tags">
+            <span class="feature-tag">🩸 血压</span>
+            <span class="feature-tag">💓 心率</span>
+            <span class="feature-tag">🫁 血氧</span>
+            <span class="feature-tag">❤️ 心电图</span>
+            <span class="feature-tag">😴 睡眠</span>
+            <span class="feature-tag">🏃 计步运动</span>
+          </div>
+          <div class="audience">👉 <strong>基础健康监测 + 日常运动</strong></div>
+        </div>
+        <div class="product-card">
+          <div class="model">SH11</div>
+          <div class="price">¥899 - 1,099</div>
+          <div class="feature-tags">
+            <span class="feature-tag highlight">🩸 气泵加压血压</span>
+            <span class="feature-tag highlight">📊 无创血糖趋势</span>
+            <span class="feature-tag highlight">📱 大屏1.91"</span>
+            <span class="feature-tag">🔤 字体清晰</span>
+          </div>
+          <div class="audience">👉 <strong>视力不佳的老年人</strong></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 小米 -->
+    <div class="brand-section">
+      <div class="brand-header xiaomi"><h3>🟡 小米/MI</h3><span class="stars">★★★★</span></div>
+      <div class="product-grid">
+        <div class="product-card">
+          <div class="model">小米Watch 5</div>
+          <div class="price">¥499 - 999</div>
+          <div class="feature-tags">
+            <span class="feature-tag">💓 心率</span>
+            <span class="feature-tag">🫁 血氧</span>
+            <span class="feature-tag">😴 睡眠</span>
+            <span class="feature-tag">🏃 运动</span>
+            <span class="feature-tag">🔗 小米生态</span>
+            <span class="feature-tag highlight">💰 高性价比</span>
+          </div>
+          <div class="audience">👉 <strong>预算有限、小米手机用户</strong></div>
+        </div>
+        <div class="product-card">
+          <div class="model">小米Watch S4</div>
+          <div class="price">¥799 - 1,299</div>
+          <div class="feature-tags">
+            <span class="feature-tag">💓 心率</span>
+            <span class="feature-tag">🫁 血氧</span>
+            <span class="feature-tag">📍 GPS</span>
+            <span class="feature-tag">🏃 运动</span>
+            <span class="feature-tag">📞 蓝牙通话</span>
+            <span class="feature-tag">🔋 长续航</span>
+          </div>
+          <div class="audience">👉 <strong>日常健康监测 + 运动</strong></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 爱牵挂 -->
+    <div class="brand-section">
+      <div class="brand-header aiqg"><h3>🟢 爱牵挂</h3><span class="stars">★★★★</span></div>
+      <div class="product-grid">
+        <div class="product-card">
+          <div class="model">X5 老人电话手表</div>
+          <div class="price">¥699 - 999</div>
+          <div class="feature-tags">
+            <span class="feature-tag highlight">📞 电话通话</span>
+            <span class="feature-tag highlight">📍 GPS定位</span>
+            <span class="feature-tag highlight">🛡️ 防走失</span>
+            <span class="feature-tag">💓 心率血压</span>
+            <span class="feature-tag highlight">🆘 一键呼叫</span>
+            <span class="feature-tag">💧 防水</span>
+          </div>
+          <div class="audience">👉 <strong>需要防走失 / 安全看护的老人</strong></div>
+        </div>
+        <div class="product-card">
+          <div class="model">X1</div>
+          <div class="price">¥399 - 599</div>
+          <div class="feature-tags">
+            <span class="feature-tag">📞 电话通话</span>
+            <span class="feature-tag">📍 定位</span>
+            <span class="feature-tag highlight">🆘 一键呼叫</span>
+            <span class="feature-tag">🏥 健康监测</span>
+            <span class="feature-tag">🕐 报时</span>
+          </div>
+          <div class="audience">👉 <strong>入门级老人安全手表</strong></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SKG -->
+    <div class="brand-section">
+      <div class="brand-header skg"><h3>🔵 SKG 小警卫</h3><span class="stars">★★★★</span></div>
+      <div class="product-grid">
+        <div class="product-card">
+          <div class="model">小警卫预警手表</div>
+          <div class="price">¥999 - 1,999</div>
+          <div class="feature-tags">
+            <span class="feature-tag highlight">🏥 医疗级健康预警</span>
+            <span class="feature-tag highlight">📊 血压/血脂/血糖风险评估</span>
+            <span class="feature-tag highlight">⏰ 24h连续监测</span>
+            <span class="feature-tag highlight">🔔 异常预警通知家属</span>
+          </div>
+          <div class="audience">👉 <strong>有基础疾病需24h监护的老人</strong></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Apple -->
+    <div class="brand-section">
+      <div class="brand-header apple"><h3>⚪ Apple Watch</h3><span class="stars">★★★☆</span></div>
+      <div class="product-grid">
+        <div class="product-card">
+          <div class="model">Apple Watch Series 11</div>
+          <div class="price">¥2,999 - 3,999</div>
+          <div class="feature-tags">
+            <span class="feature-tag">💓 心率</span>
+            <span class="feature-tag">❤️ ECG</span>
+            <span class="feature-tag">🫁 血氧</span>
+            <span class="feature-tag highlight">⚠️ 跌倒检测</span>
+            <span class="feature-tag highlight">🆘 SOS紧急联络</span>
+            <span class="feature-tag">💊 用药提醒</span>
+          </div>
+          <div class="audience">👉 <strong>使用iPhone的家庭 | ⚠️ 需搭配iPhone，续航较短</strong></div>
+        </div>
+        <div class="product-card">
+          <div class="model">Apple Watch Ultra 3</div>
+          <div class="price">¥5,499 - 6,499</div>
+          <div class="feature-tags">
+            <span class="feature-tag">✅ 全系列功能</span>
+            <span class="feature-tag highlight">🔋 更长续航</span>
+            <span class="feature-tag">🛡️ 更强防护</span>
+          </div>
+          <div class="audience">👉 <strong>高端 / 户外需求</strong></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 功能对照 -->
+  <div class="section">
+    <div class="section-title">五、核心功能对照表</div>
+    <table class="feature-table">
+      <thead>
+        <tr><th>功能</th><th>重要度</th><th>华为</th><th>dido</th><th>小米</th><th>爱牵挂</th><th>SKG</th><th>Apple</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>心率监测</td><td class="star-bar">⭐⭐⭐⭐⭐</td><td><span class="check">✅</span></td><td><span class="check">✅</span></td><td><span class="check">✅</span></td><td><span class="check">✅</span></td><td><span class="check">✅</span></td><td><span class="check">✅</span></td></tr>
+        <tr><td>血氧监测</td><td class="star-bar">⭐⭐⭐⭐⭐</td><td><span class="check">✅</span></td><td><span class="check">✅</span></td><td><span class="check">✅</span></td><td><span class="partial">部分</span></td><td><span class="check">✅</span></td><td><span class="check">✅</span></td></tr>
+        <tr><td>血压监测</td><td class="star-bar">⭐⭐⭐⭐⭐</td><td><span class="check">✅D2</span></td><td><span class="check">✅</span></td><td><span class="cross">❌</span></td><td><span class="partial">部分</span></td><td><span class="check">✅</span></td><td><span class="cross">❌</span></td></tr>
+        <tr><td>血糖趋势</td><td class="star-bar">⭐⭐⭐⭐</td><td><span class="partial">部分</span></td><td><span class="check">✅</span></td><td><span class="cross">❌</span></td><td><span class="cross">❌</span></td><td><span class="check">✅</span></td><td><span class="cross">❌</span></td></tr>
+        <tr><td>ECG心电图</td><td class="star-bar">⭐⭐⭐⭐</td><td><span class="check">✅</span></td><td><span class="check">✅</span></td><td><span class="cross">❌</span></td><td><span class="cross">❌</span></td><td><span class="cross">❌</span></td><td><span class="check">✅</span></td></tr>
+        <tr><td>跌倒检测</td><td class="star-bar">⭐⭐⭐⭐⭐</td><td><span class="check">✅</span></td><td><span class="cross">❌</span></td><td><span class="check">✅</span></td><td><span class="cross">❌</span></td><td><span class="cross">❌</span></td><td><span class="check">✅</span></td></tr>
+        <tr><td>GPS定位</td><td class="star-bar">⭐⭐⭐⭐</td><td><span class="check">✅</span></td><td><span class="partial">部分</span></td><td><span class="partial">部分</span></td><td><span class="check">✅</span></td><td><span class="cross">❌</span></td><td><span class="check">✅</span></td></tr>
+        <tr><td>一键呼叫</td><td class="star-bar">⭐⭐⭐⭐</td><td><span class="cross">❌</span></td><td><span class="cross">❌</span></td><td><span class="cross">❌</span></td><td><span class="check">✅</span></td><td><span class="cross">❌</span></td><td><span class="partial">SOS</span></td></tr>
+        <tr><td>电话通话</td><td class="star-bar">⭐⭐⭐</td><td><span class="partial">eSIM</span></td><td><span class="partial">部分</span></td><td><span class="partial">eSIM</span></td><td><span class="check">✅</span></td><td><span class="cross">❌</span></td><td><span class="check">✅</span></td></tr>
+        <tr><td>预警通知家属</td><td class="star-bar">⭐⭐⭐⭐</td><td><span class="check">✅</span></td><td><span class="partial">部分</span></td><td><span class="cross">❌</span></td><td><span class="check">✅</span></td><td><span class="check">✅</span></td><td><span class="check">✅</span></td></tr>
+        <tr><td>大字体/大屏</td><td class="star-bar">⭐⭐⭐⭐</td><td><span class="check">✅</span></td><td><span class="check">✅</span></td><td><span class="partial">部分</span></td><td><span class="check">✅</span></td><td><span class="partial">部分</span></td><td><span class="cross">❌</span></td></tr>
+        <tr><td>长续航</td><td class="star-bar">⭐⭐⭐</td><td><span class="check">✅</span></td><td><span class="check">✅</span></td><td><span class="check">✅</span></td><td><span class="check">✅</span></td><td><span class="check">✅</span></td><td><span class="cross">❌</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- 预算推荐 -->
+  <div class="section">
+    <div class="section-title">六、按预算推荐</div>
+    <div class="budget-grid">
+      <div class="budget-card">
+        <div class="budget-range">¥300 - 500</div>
+        <div class="budget-pick">红米Watch 4 / 360老人手表</div>
+        <div class="budget-reason">基础健康监测 + 定位<br>性价比最高</div>
+      </div>
+      <div class="budget-card">
+        <div class="budget-range">¥500 - 800</div>
+        <div class="budget-pick">小米Watch 5 / 爱牵挂X1</div>
+        <div class="budget-reason">功能较全面<br>日常够用</div>
+      </div>
+      <div class="budget-card">
+        <div class="budget-range">¥800 - 1,200</div>
+        <div class="budget-pick">dido G28S Pro / E23 / 爱牵挂X5</div>
+        <div class="budget-reason">专业健康监测<br>慢病管理首选 🔥</div>
+      </div>
+      <div class="budget-card">
+        <div class="budget-range">¥1,200 - 2,000</div>
+        <div class="budget-pick">华为WATCH 5 / D2</div>
+        <div class="budget-reason">生态完善<br>血压监测精准</div>
+      </div>
+      <div class="budget-card">
+        <div class="budget-range">¥2,000 - 3,000</div>
+        <div class="budget-pick">华为Ultimate 2 / SKG小警卫</div>
+        <div class="budget-reason">旗舰级<br>全面健康管理</div>
+      </div>
+      <div class="budget-card">
+        <div class="budget-range">¥3,000+</div>
+        <div class="budget-pick">Apple Watch / 佳明</div>
+        <div class="budget-reason">高端生态体验<br>适合iPhone用户</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 场景推荐 -->
+  <div class="section">
+    <div class="section-title">七、典型场景推荐</div>
+    <div class="scenario-grid">
+      <div class="scenario-card">
+        <div class="scenario-icon">🩸</div>
+        <div>
+          <h4>高血压 / 心血管问题</h4>
+          <div class="pick">华为WATCH D2 或 dido G28S Pro</div>
+          <div class="desc">气泵加压血压监测，数据更精准</div>
+        </div>
+      </div>
+      <div class="scenario-card">
+        <div class="scenario-icon">📊</div>
+        <div>
+          <h4>糖尿病 / 血糖关注</h4>
+          <div class="pick">dido G28S Pro / SH11</div>
+          <div class="desc">无创血糖趋势评估（不替代血糖仪）</div>
+        </div>
+      </div>
+      <div class="scenario-card">
+        <div class="scenario-icon">🗺️</div>
+        <div>
+          <h4>容易走失 / 独居</h4>
+          <div class="pick">爱牵挂X5</div>
+          <div class="desc">GPS定位 + 一键呼叫 + 防走失</div>
+        </div>
+      </div>
+      <div class="scenario-card">
+        <div class="scenario-icon">⏰</div>
+        <div>
+          <h4>需要24h安全监护</h4>
+          <div class="pick">SKG小警卫</div>
+          <div class="desc">医疗级预警 + 异常通知家属</div>
+        </div>
+      </div>
+      <div class="scenario-card">
+        <div class="scenario-icon">💰</div>
+        <div>
+          <h4>预算有限，基础功能</h4>
+          <div class="pick">红米Watch 4 / 小米Watch 5</div>
+          <div class="desc">高性价比，心率/血氧/睡眠都有</div>
+        </div>
+      </div>
+      <div class="scenario-card">
+        <div class="scenario-icon">🍎</div>
+        <div>
+          <h4>用iPhone，预算充足</h4>
+          <div class="pick">Apple Watch Series 11</div>
+          <div class="desc">完整生态体验，跌倒检测+SOS</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 避坑 -->
+  <div class="section">
+    <div class="section-title">八、避坑提醒</div>
+    <div class="warning-box">
+      <h3>⚠️ 购买前务必注意</h3>
+      <div class="warning-item">
+        <div class="icon">1️⃣</div>
+        <p>无创血糖监测目前均为<strong>"趋势评估"</strong>，不能替代医用血糖仪，购买前不要轻信"精准测血糖"的宣传。</p>
+      </div>
+      <div class="warning-item">
+        <div class="icon">2️⃣</div>
+        <p>血压监测中，<strong>气泵加压式</strong>比光学式更准确。认准华为D2、dido部分型号等气泵加压方案。</p>
+      </div>
+      <div class="warning-item">
+        <div class="icon">3️⃣</div>
+        <p>功能越多 ≠ 越适合老人。<strong>操作简便、字体大、续航长</strong>才是第一位的，花哨功能反而增加学习成本。</p>
+      </div>
+      <div class="warning-item">
+        <div class="icon">4️⃣</div>
+        <p>Apple Watch续航仅<strong>1-2天</strong>，需频繁充电，对老人不太友好，除非家人能帮忙充电管理。</p>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<div class="footer">
+  以上数据整理自公开渠道，价格和销量会随市场波动，建议购买前在京东/天猫等平台确认最新信息。<br>
+  © 2026-05-24 千广传媒 · 市场调研报告
+</div>
+
+</body>
+</html>
